@@ -92,7 +92,7 @@ namespace LWGUI
 				// start drawing properties
 				foreach (var prop in props)
 				{
-					if ((prop.flags & MaterialProperty.PropFlags.HideInInspector) != 0 || !searchResult[prop.name])
+					if ((prop.propertyFlags & ShaderPropertyFlags.HideInInspector) != 0 || !searchResult[prop.name])
 						continue;
 					
 					var height = materialEditor.GetPropertyHeight(prop, prop.displayName);
@@ -110,10 +110,10 @@ namespace LWGUI
 					PresetHelper.DrawAddPropertyToPresetMenu(rect, shader, prop);
 
 					// Process some builtin types display misplaced
-					switch (prop.type)
+					switch (prop.propertyType)
 					{
-						case MaterialProperty.PropType.Texture:
-						case MaterialProperty.PropType.Range:
+						case ShaderPropertyType.Texture:
+						case ShaderPropertyType.Range:
 							materialEditor.SetDefaultGUIWidths();
 							break;
 						default:
@@ -388,24 +388,24 @@ namespace LWGUI
 		{
 			var defaultProp = GetDefaultProperty(shader, prop);
 			string defaultText = String.Empty;
-			switch (defaultProp.type)
+			switch (defaultProp.propertyType)
 			{
-				case MaterialProperty.PropType.Color:
+				case ShaderPropertyType.Color:
 					defaultText += defaultProp.colorValue;
 					break;
-				case MaterialProperty.PropType.Float:
-				case MaterialProperty.PropType.Range:
+				case ShaderPropertyType.Float:
+				case ShaderPropertyType.Range:
 					defaultText += defaultProp.floatValue;
 					break;
 #if UNITY_2021_1_OR_NEWER
-				case MaterialProperty.PropType.Int:
+				case ShaderPropertyType.Int:
 					defaultText += defaultProp.intValue;
 					break;
 #endif
-				case MaterialProperty.PropType.Texture:
+				case ShaderPropertyType.Texture:
 					defaultText += defaultProp.textureValue != null ? defaultProp.textureValue.name : "None";
 					break;
-				case MaterialProperty.PropType.Vector:
+				case ShaderPropertyType.Vector:
 					defaultText += defaultProp.vectorValue;
 					break;
 			}

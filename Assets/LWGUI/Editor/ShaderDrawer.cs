@@ -83,9 +83,9 @@ namespace LWGUI
 		public override void Apply(MaterialProperty prop)
 		{
 			base.Apply(prop);
-			if (!prop.hasMixedValue && (prop.type == MaterialProperty.PropType.Float 
+			if (!prop.hasMixedValue && (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Float 
 #if UNITY_2021_1_OR_NEWER
-									 || prop.type == MaterialProperty.PropType.Int
+									 || prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Int
 #endif
 										))
 				Helper.SetShaderKeyWord(prop.targets, Helper.GetKeyWord(_keyword, prop.name), prop.floatValue > 0f);
@@ -117,7 +117,7 @@ namespace LWGUI
 		protected virtual float GetVisibleHeight(MaterialProperty prop)
 		{
 			var height = MaterialEditor.GetDefaultPropertyHeight(prop);
-			return prop.type == MaterialProperty.PropType.Vector ? EditorGUIUtility.singleLineHeight : height;
+			return prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Vector ? EditorGUIUtility.singleLineHeight : height;
 		}
 
 		public virtual void Init(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
@@ -152,7 +152,7 @@ namespace LWGUI
 				}
 				else
 				{
-					Debug.LogWarning($"Property:'{prop.name}' Type:'{prop.type}' mismatch!");
+					Debug.LogWarning($"Property:'{prop.name}' Type:'{prop.propertyType}' mismatch!");
 					editor.DefaultShaderProperty(rect, prop, label.text);
 				}
 			}
@@ -170,10 +170,10 @@ namespace LWGUI
 		public virtual void DrawProp(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
 		{
 			// Process some builtin types display misplaced
-			switch (prop.type)
+			switch (prop.propertyType)
 			{
-				case MaterialProperty.PropType.Texture:
-				case MaterialProperty.PropType.Range:
+				case UnityEngine.Rendering.ShaderPropertyType.Texture:
+				case UnityEngine.Rendering.ShaderPropertyType.Range:
 					editor.SetDefaultGUIWidths();
 					break;
 			}
@@ -202,7 +202,7 @@ namespace LWGUI
 			this._keyWord = keyWord;
 		}
 		
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Float; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Float; }
 
 		public override void Init(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
 		{
@@ -254,7 +254,7 @@ namespace LWGUI
 			this._power = Mathf.Clamp(power, 0, float.MaxValue);
 		}
 
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Range; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Range; }
 		
 		public override void DrawProp(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
 		{
@@ -338,7 +338,7 @@ namespace LWGUI
 			this._values = values;
 		}
 
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Float; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Float; }
 
 		protected virtual string GetKeywordName(string propName, string name) { return (name).Replace(' ', '_').ToUpperInvariant(); }
 
@@ -467,7 +467,7 @@ namespace LWGUI
 			this._extraPropName = extraPropName;
 		}
 
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Texture; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Texture; }
 
 		public override void Init(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
 		{
@@ -476,7 +476,7 @@ namespace LWGUI
 			if (extraProp != null)
 			{
 				var text = string.Empty;
-				if (extraProp.type == MaterialProperty.PropType.Vector)
+				if (extraProp.propertyType == UnityEngine.Rendering.ShaderPropertyType.Vector)
 					text = ChannelDrawer.GetChannelName(extraProp);
 				else
 					text = RevertableHelper.GetPropertyDefaultValueText(shader, extraProp);
@@ -493,18 +493,18 @@ namespace LWGUI
 			var texLabel = label.text;
 
 			MaterialProperty extraProp = LWGUI.FindProp(_extraPropName, props, true);
-			if (extraProp != null && extraProp.type != MaterialProperty.PropType.Texture)
+			if (extraProp != null && extraProp.propertyType != UnityEngine.Rendering.ShaderPropertyType.Texture)
 			{
 				var i = EditorGUI.indentLevel;
 				Rect indentedRect, extraPropRect = new Rect(rect);
-				switch (extraProp.type)
+				switch (extraProp.propertyType)
 				{
 #if UNITY_2021_1_OR_NEWER
-					case MaterialProperty.PropType.Int:
+					case UnityEngine.Rendering.ShaderPropertyType.Int:
 #endif
-					case MaterialProperty.PropType.Color:
-					case MaterialProperty.PropType.Float:
-					case MaterialProperty.PropType.Vector:
+					case UnityEngine.Rendering.ShaderPropertyType.Color:
+					case UnityEngine.Rendering.ShaderPropertyType.Float:
+					case UnityEngine.Rendering.ShaderPropertyType.Vector:
 						texLabel = string.Empty;
 						indentedRect = EditorGUI.IndentedRect(extraPropRect);
 						RevertableHelper.SetRevertableGUIWidths();
@@ -513,7 +513,7 @@ namespace LWGUI
 						extraPropRect.xMin += 30f;
 						EditorGUI.indentLevel = 0;
 						break;
-					case MaterialProperty.PropType.Range:
+					case UnityEngine.Rendering.ShaderPropertyType.Range:
 						label.text = string.Empty;
 						indentedRect = EditorGUI.IndentedRect(extraPropRect);
 						editor.SetDefaultGUIWidths();
@@ -525,7 +525,7 @@ namespace LWGUI
 						break;
 				}
 
-				if (extraProp.type == MaterialProperty.PropType.Vector)
+				if (extraProp.propertyType == UnityEngine.Rendering.ShaderPropertyType.Vector)
 					_channelDrawer.DrawProp(extraPropRect, extraProp, label, editor);
 				else
 					editor.ShaderProperty(extraPropRect, extraProp, label);
@@ -570,7 +570,7 @@ namespace LWGUI
 			this._colorStrings[2] = color4;
 		}
 		
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Color; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Color; }
 
 		public override void Init(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
 		{
@@ -619,7 +619,7 @@ namespace LWGUI
 				EditorGUI.BeginChangeCheck();
 				Color src, dst;
 				src = cProp.colorValue;
-				var isHdr = (prop.flags & MaterialProperty.PropFlags.HDR) != MaterialProperty.PropFlags.None;
+				var isHdr = (prop.propertyFlags & UnityEngine.Rendering.ShaderPropertyFlags.HDR) != UnityEngine.Rendering.ShaderPropertyFlags.None;
 				dst = EditorGUI.ColorField(r, GUIContent.none, src, true, true, isHdr);
 				if (EditorGUI.EndChangeCheck())
 				{
@@ -683,7 +683,7 @@ namespace LWGUI
 			this._defaultWidth = Mathf.Max(2.0f, defaultWidth);
 		}
 
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Texture; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Texture; }
 
 		public override void DrawProp(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
 		{
@@ -776,7 +776,7 @@ namespace LWGUI
 			this._maxPropName = maxPropName;
 		}
 
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Range; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Range; }
 
 		public override void Init(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
 		{
@@ -882,7 +882,7 @@ namespace LWGUI
 			this.group = group;
 		}
 
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Vector; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Vector; }
 
 		private static int GetChannelIndex(MaterialProperty prop)
 		{
@@ -952,7 +952,7 @@ namespace LWGUI
 			this.presetFileName = presetFileName;
 		}
 
-		protected override bool IsMatchPropType(MaterialProperty property) { return property.type == MaterialProperty.PropType.Float; }
+		protected override bool IsMatchPropType(MaterialProperty property) { return property.propertyType == UnityEngine.Rendering.ShaderPropertyType.Float; }
 
 		public override void Init(Rect position, MaterialProperty prop, GUIContent label, MaterialEditor editor)
 		{
