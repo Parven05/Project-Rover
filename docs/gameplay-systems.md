@@ -12,7 +12,7 @@ Each [MineralDataSO](../Assets/Scripts/Scriptable%20Object/MineralDataSO.cs) ass
 
 1. Interact with a mineral when the rover's storage is empty.
 2. [Mineral](../Assets/Scripts/Mineral.cs) begins a dissolve effect, removes itself from the visual manager and schedules destruction.
-3. On destruction, its data is placed in [RoverPocketStorage](../Assets/Scripts/RoverPocketStorage.cs).
+3. When it is destroyed, its data is placed in [RoverPocketStorage](../Assets/Scripts/RoverPocketStorage.cs).
 4. Interact with the [MineralDeliveryArea](../Assets/Scripts/MineralDeliveryArea.cs) to append that data to the collected list and empty storage.
 5. [MineralDeliveryUi](../Assets/Scripts/UI/MineralDeliveryUi.cs) updates the collected count when the delivery event is raised.
 

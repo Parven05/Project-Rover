@@ -37,6 +37,6 @@ The [CustomImageEffect](../Assets/Shaders/CustomImageEffect.cs) component perfor
 - [Stylized Cel Shader by Symmasolan](https://symmasolan.itch.io/scs)
 - [LWGUI](../Assets/LWGUI/LICENSE) shader inspector
 
-The project also contains third-party Unity assets. Refer to their included licensing information when reusing them.
+The project also contains third-party Unity assets. Look at the licensing information included with these assets when you reuse them.
 
 Continue with [gameplay systems](gameplay-systems.md).
