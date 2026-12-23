@@ -1,24 +1,48 @@
-![Status](https://badgen.net/badge/Status/Experiment/orange?icon=github)
-![Engine](https://badgen.net/badge/Engine/Unity/blue)
-![License](https://badgen.net/badge/license/MIT/green)
+# Project Rover
 
-## **Experimental Rover Scene with Cel Shading**
-![rover1](https://github.com/user-attachments/assets/c728232a-8964-4ccf-82de-78be5c0f5182)
-![rover2](https://github.com/user-attachments/assets/c49e6356-c67a-4653-82e4-f1027e032122)
+[![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
+[![Maintenance: inactive](https://img.shields.io/badge/maintenance-inactive-orange)](#project-status)
 
-This Unity project features a stylized rover scene designed to experiment with **cel shading techniques** and explore the rendering limits of Unity's **Built-in Render Pipeline (BiRP)**.
-It uses the **Stylized Cel Shader (SCS)** by [Symmasolan](https://symmasolan.itch.io), a PBR-lite shader that supports toon-like shading with outline effects and real-time lighting support.
+A stylized rover exploration prototype made in Unity using the Built-in Render Pipeline. It combines cel-shaded rendering with mineral collection, delivery and solar charging mechanics.
+
+![Rover scene](https://github.com/user-attachments/assets/c728232a-8964-4ccf-82de-78be5c0f5182)
+
+![Rover exploration](https://github.com/user-attachments/assets/c49e6356-c67a-4653-82e4-f1027e032122)
 
 ## Features
 
-- Stylized cel-shaded lighting with support for normal, metallic, and emissive maps  
-- PBR-lite surface options including height, occlusion, and transparency  
-- Basic outline rendering using reverse hull (outline works in Forward rendering mode)  
-- Real-time and baked lighting support via Ambient Spherical Harmonics  
-- Highly customizable per material using LWGUI (clean and user-friendly inspector)
+- Cel-shaded materials with outline effects and real-time lighting
+- Third-person rover movement and camera
+- Mineral collection and delivery with ScriptableObject data
+- Solar charging, battery indicators and particle effects
 
-## Shader Credit
+## Getting started
 
-Shader used:  
-[PBR-lite Surface Cel Shader for Unity BiRP](https://symmasolan.itch.io/scs)
+Requires Unity 6000.2.12f1.
 
+1. Clone this repository and open its root folder in Unity Hub.
+2. Let Unity restore the project packages and open [Game.unity](Assets/Scenes/Game.unity).
+3. Enter Play mode.
+
+Follow the [setup guide](docs/getting-started.md) for detailed instructions.
+
+## Documentation
+
+| Guide | Description |
+| --- | --- |
+| [Getting started](docs/getting-started.md) | Unity setup, scene and controls |
+| [Architecture](docs/architecture.md) | Components, rendering and scene structure |
+| [Gameplay systems](docs/gameplay-systems.md) | Interaction, mineral delivery and charging |
+| [Limitations](docs/limitations.md) | Code organization, lifecycle and gameplay correctness |
+
+## Project status
+
+Active development and maintenance have ended. The source code and documentation remain available for learning and reference. Feel free to fork and improve the project under its license.
+
+## AI declaration
+
+The project was developed without AI assistance. AI was used only for documentation. See the [AI declaration](AI-DECLARATION.md) for details.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
