@@ -8,4 +8,4 @@ Open [Game.unity](Assets/Scenes/Game.unity) in Unity 6000.2.12f1 and press **Pla
 
 I wrote the original code by hand without AI. [AI use](AI-DECLARATION.md) was limited to documentation.
 
-Archived · [MIT](LICENSE)
+<sub>Archived · [MIT](LICENSE)</sub>
